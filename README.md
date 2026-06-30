@@ -1,5 +1,7 @@
 # HermesCoder
 
+![HermesCoder AI Code](hermesaicode.png)
+
 HermesCoder is a free global coding and orchestration skill for AI agents working in local Git projects. It standardizes how Hermes, Codex CLI, Kimi Code, Cursor, Claude Code, OpenCode, Devin, Kiro and other agents plan, route, implement, verify and publish work.
 
 HermesCoder is not tied to Gitea. Gitea is only one supported Git remote alongside GitHub, GitLab, Forgejo and bare Git servers.
