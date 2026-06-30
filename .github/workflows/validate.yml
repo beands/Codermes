@@ -1,0 +1,24 @@
+name: Validate HermesCoder
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate repository
+        run: bash verify.sh
+
+      - name: Validate manifest JSON
+        run: python3 -m json.tool manifest.json >/dev/null
+
+      - name: Test archive
+        run: unzip -t dist/hermescoder-skill-v2.1.0.zip
+
+      - name: Verify checksum
+        run: cd dist && sha256sum -c SHA256SUMS

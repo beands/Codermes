@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hermes Agent Assignment",
+  "type": "object",
+  "required": [
+    "task_id",
+    "repo",
+    "selected_plan",
+    "execution_mode",
+    "assignments",
+    "approval_gate"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^R[0-9]+|[A-Za-z0-9_-]+$"
+    },
+    "repo": {
+      "type": "string"
+    },
+    "base_branch": {
+      "type": "string"
+    },
+    "selected_plan": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": [
+        "plan_only",
+        "step_by_step",
+        "auto_execute_selected_plan"
+      ]
+    },
+    "risk": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "owner",
+          "mode",
+          "task",
+          "output",
+          "verification"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string",
+            "enum": [
+              "hermes-supervisor",
+              "shell-cli",
+              "kimi-explore",
+              "kimi-coder",
+              "codex",
+              "cheap-api-model",
+              "strong-api-model"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "read-only",
+              "write",
+              "review-only",
+              "command",
+              "worktree",
+              "high-risk",
+              "fix-loop",
+              "command-review"
+            ]
+          },
+          "task": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          },
+          "expected_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verification": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "risk": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      }
+    },
+    "approval_gate": {
+      "type": "object",
+      "required": [
+        "push_requires_approval",
+        "valid_commands",
+        "verify_sender_identity"
+      ],
+      "properties": {
+        "push_requires_approval": {
+          "type": "boolean",
+          "const": true
+        },
+        "verify_sender_identity": {
+          "type": "boolean",
+          "const": true
+        },
+        "valid_commands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

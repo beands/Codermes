@@ -1,0 +1,123 @@
+version: 2
+default_policy: cheapest_capable_model
+execution_modes:
+  plan_only:
+    edits_allowed: false
+    push_allowed: false
+  step_by_step:
+    edits_allowed: true
+    pause_before_next_step: true
+    push_requires_approval: true
+  auto_execute_selected_plan:
+    edits_allowed: true
+    pause_on_blocker: true
+    push_requires_approval: true
+
+routing:
+  workstation_gate:
+    primary: shell-cli
+    fallback: hermes-supervisor
+    reviewer: hermes-supervisor
+    mode: command
+  memory_state:
+    primary: hermes-supervisor
+    fallback: cheap-api-model
+    reviewer: hermes-supervisor
+    mode: read-only
+  repo_exploration:
+    primary: kimi-explore
+    fallback: shell-cli
+    reviewer: hermes-supervisor
+    mode: read-only
+  docs_markdown_json:
+    primary: cheap-api-model
+    fallback: kimi-coder
+    reviewer: hermes-supervisor
+    mode: write
+  simple_frontend:
+    primary: kimi-coder
+    fallback: codex
+    reviewer: hermes-supervisor
+    mode: write
+  complex_frontend_state:
+    primary: codex
+    fallback: kimi-coder
+    reviewer: strong-api-model
+    mode: write
+  backend_feature:
+    primary: codex
+    fallback: kimi-coder
+    reviewer: strong-api-model
+    mode: write
+  auth_security_payment:
+    primary: codex
+    fallback: strong-api-model
+    reviewer: strong-api-model
+    mode: high-risk
+  database_migration:
+    primary: codex
+    fallback: strong-api-model
+    reviewer: strong-api-model
+    mode: high-risk
+  tests_generation:
+    primary: kimi-coder
+    fallback: codex
+    reviewer: hermes-supervisor
+    mode: write
+  failing_tests:
+    primary: codex
+    fallback: strong-api-model
+    reviewer: hermes-supervisor
+    mode: fix-loop
+  large_refactor:
+    primary: codex
+    fallback: kimi-coder
+    reviewer: strong-api-model
+    mode: worktree
+  security_audit:
+    primary: shell-cli
+    fallback: strong-api-model
+    reviewer: hermes-supervisor
+    mode: command-review
+  agentic_security_review:
+    primary: strong-api-model
+    fallback: codex
+    reviewer: hermes-supervisor
+    mode: review-only
+  telegram_report:
+    primary: cheap-api-model
+    fallback: hermes-supervisor
+    reviewer: hermes-supervisor
+    mode: write
+  git_publish:
+    primary: shell-cli
+    fallback: hermes-supervisor
+    reviewer: hermes-supervisor
+    mode: command
+  final_review:
+    primary: strong-api-model
+    fallback: codex
+    reviewer: hermes-supervisor
+    mode: review-only
+
+escalate_when:
+  - tests_fail_twice
+  - touches_auth_or_payments
+  - changes_database_schema
+  - modifies_security_permissions
+  - modifies_agent_memory_or_tools
+  - modifies_telegram_approval_flow
+  - changes_more_than_20_files
+  - secrets_detected
+  - user_explicitly_requests_deep_review
+
+approval_gate:
+  push_requires_explicit_approval: true
+  verify_telegram_sender_id: true
+  valid_commands:
+    - загружай
+    - можно пушить
+    - approve push
+    - push to git
+    - отправить в git
+    - публикуй ветку
