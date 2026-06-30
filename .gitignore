@@ -6,6 +6,7 @@
 *.pfx
 credentials.json
 service-account*.json
+.git-credentials
 
 node_modules/
 .cache/
