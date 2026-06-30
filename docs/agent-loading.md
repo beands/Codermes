@@ -1,43 +1,50 @@
-# Agent Loading
+# Загрузка в агентов и CLI
 
-HermesCoder can be loaded by any AI agent or CLI that can read local files.
+HermesCoder можно загрузить в любой AI-агент или CLI, который умеет читать локальные файлы.
+
+## Важное правило языка
+
+После загрузки HermesCoder агент должен общаться с пользователем на русском языке по умолчанию. Исключения: команды, код, пути, API-поля, логи и ошибки инструментов.
 
 ## Hermes
 
-Install to:
+Установите skill в:
 
 ```text
 ~/.hermes/skills/beandsmedia/hermescoder/
 ```
 
-Load `SKILL.md`, then read references in the mandatory order listed there.
+Загрузите `SKILL.md`, затем reference-файлы в обязательном порядке.
 
 ## Codex CLI
 
-Install or copy to a Codex skill location and invoke the `hermescoder` skill for local Git coding tasks. If native skill discovery is unavailable, explicitly provide the path:
+Скопируйте `skills/hermescoder` в директорию skills для Codex или явно передайте путь:
 
 ```text
 ~/.hermes/skills/beandsmedia/hermescoder/SKILL.md
 ```
 
+Запускайте skill `hermescoder` для coding-задач в локальных Git-проектах.
+
 ## Kimi Code
 
-Use Kimi Code first in read-only exploration mode. Load `SKILL.md`, then `references/00-workstation-gate.md` through `references/12-local-skills-compatibility.md` before assigning implementation work.
+Сначала используйте Kimi Code в read-only режиме для исследования. Перед реализацией загрузите `SKILL.md` и references от `00-workstation-gate.md` до `12-local-skills-compatibility.md`.
 
 ## Cursor
 
-Use `project-bootstrap/AGENTS.md` in each repository and reference the global skill path in agent instructions.
+Скопируйте `project-bootstrap/AGENTS.md` в проект и укажите путь к глобальному skill в правилах агента.
 
 ## Claude Code
 
-Copy `skills/hermescoder` into the configured Claude Code skill directory, or point Claude Code at the installed `SKILL.md`.
+Скопируйте `skills/hermescoder` в директорию skills Claude Code или явно укажите путь к установленному `SKILL.md`.
 
-## OpenCode, Devin, Kiro And Generic Agents
+## OpenCode, Devin, Kiro и другие агенты
 
-Use this generic protocol:
+Используйте общий протокол:
 
-1. Read `SKILL.md`.
-2. Load reference files in the mandatory order.
-3. Use templates for plan, routing, verification, security and report output.
-4. Do not edit before plan mode.
-5. Do not push before explicit approval.
+1. Прочитать `SKILL.md`.
+2. Загрузить references в обязательном порядке.
+3. Использовать templates для plan, routing, verification, security и report.
+4. Не редактировать файлы до plan mode.
+5. Общаться с пользователем на русском языке.
+6. Не делать push без явного approval.

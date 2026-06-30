@@ -1,56 +1,31 @@
-# Verification Report
+# Отчет проверки
 
-## Summary
+Задача: `<task>`
+Репозиторий: `<repo>`
+Ветка: `<branch>`
+Дата: `<date>`
 
-- Request ID: `<R1>`
-- Task: `<title>`
-- Repo: `<repo>`
-- Branch: `<branch>`
-- Status: `<success|success_with_skipped_checks|blocked|failed>`
+## Проверенные шаги
 
-## Plan item verification
+| Шаг | Ожидаемый результат | Evidence | Статус |
+|---|---|---|---|
+| P1 | `<output>` | `<command/output/link>` | `<pass/fail/skipped>` |
+| P2 | `<output>` | `<command/output/link>` | `<pass/fail/skipped>` |
 
-| ID | Requirement | Output | Test | Result | Evidence |
-|---|---|---|---|---|---|
-| P1 | ... | ... | `...` | ✅/❌/SKIPPED | ... |
-
-## Changed files
+## Команды
 
 ```text
-<git diff --name-status>
+<command>
+<result>
 ```
 
-## Checks
+## Пропущенные проверки
 
-| Check | Command | Result | Evidence |
-|---|---|---|---|
-| Git diff check | `git diff --check` | ... | ... |
-| Lint | `<cmd>` | ... | ... |
-| Tests | `<cmd>` | ... | ... |
-| Build | `<cmd>` | ... | ... |
-| Security | `<cmd>` | ... | ... |
+| Проверка | Причина | Риск |
+|---|---|---|
+| `<check>` | `<reason>` | `<low|medium|high>` |
 
-## UI evidence
+## Итог
 
-- `<screenshot/caption or not applicable>`
-
-## API evidence
-
-```text
-<actual request/response or not applicable>
-```
-
-## Skipped checks
-
-| Check | Reason | Risk | Manual recommendation |
-|---|---|---|---|
-| ... | ... | ... | ... |
-
-## Risks
-
-- `<risk or none>`
-
-## Push status
-
-- Pushed to configured Git remote: `no`
-- Waiting for approval command: `загружай` / `approve push`
+Статус: `<PASSED|FAILED|BLOCKED>`
+Что нужно проверить человеку: `<notes>`

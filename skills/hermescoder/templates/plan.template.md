@@ -1,61 +1,50 @@
-# Task Plan
+# План реализации
 
-## Task
+Task ID: `<R1>`
+Репозиторий: `<repo>`
+Язык общения: `русский`
 
-- Request ID: `<R1>`
-- Title: `<title>`
-- Repository: `<repo>`
-- Base branch: `<base>`
-- Risk: `<low|medium|high>`
-- Execution mode: `<plan_only|step_by_step|auto_execute_selected_plan>`
+## Plan A — Safe incremental
 
-## Context scan
+Риск: `<low|medium|high>`
 
-- Stack: `<stack>`
-- Rules read: `<AGENTS.md/README/etc>`
-- Memory read: `<yes|no|missing>`
-- Existing checks: `<lint/test/build>`
-- Initial git status: `<clean|dirty + notes>`
-- Workstation level: `<0-4>`
+| Шаг | Действие | Output | Test | Owner |
+|---|---|---|---|---|
+| A1 | `<action>` | `<output>` | `<test>` | `<model/cli>` |
 
-## Plan variants
+## Plan B — Parallel multi-agent
 
-### Plan A — Safe incremental
+Риск: `<low|medium|high>`
 
-| Step | Owner | Mode | Action | Output | Test | Risk |
-|---|---|---|---|---|---|---|
-| P1 | kimi-explore | read-only | ... | ... | ... | low |
+| Шаг | Действие | Output | Test | Owner |
+|---|---|---|---|---|
+| B1 | `<action>` | `<output>` | `<test>` | `<model/cli>` |
 
-### Plan B — Parallel multi-agent
+## Plan C — Minimal patch
 
-| Step | Owner | Worktree | Action | Output | Test | Merge notes |
-|---|---|---|---|---|---|---|
-| P1 | ... | ... | ... | ... | ... | ... |
+Риск: `<low|medium|high>`
 
-### Plan C — Minimal patch
+| Шаг | Действие | Output | Test | Owner |
+|---|---|---|---|---|
+| C1 | `<action>` | `<output>` | `<test>` | `<model/cli>` |
 
-| Step | Owner | Mode | Action | Output | Test | Risk |
-|---|---|---|---|---|---|---|
-| P1 | ... | ... | ... | ... | ... | ... |
+## Plan D — Security-first
 
-### Plan D — Security-first
+Использовать, если задача касается auth, payments, permissions, secrets, database schema, agent tools, memory или approval flow.
 
-| Step | Owner | Mode | Action | Output | Test | Risk |
-|---|---|---|---|---|---|---|
-| P1 | shell-cli | command | scan secrets/security | security report | quick-security-check | high |
+Риск: `<low|medium|high>`
 
-## Selected plan
+| Шаг | Действие | Output | Test | Owner |
+|---|---|---|---|---|
+| D1 | `<action>` | `<output>` | `<test>` | `<model/cli>` |
 
-- Selected: `<A|B|C|D>`
-- Reason: `<why>`
-- Rollback: `<how to revert>`
+## Выбранный план
 
-## Final selected implementation steps
+Выбран: `<A|B|C|D>`
+Причина: `<why>`
 
-| ID | Owner | Mode | Action | Expected output | Verification |
-|---|---|---|---|---|---|
-| P1 | ... | ... | ... | ... | ... |
+## Финальные шаги реализации
 
-## Model routing JSON
-
-Use `agent-assignment.schema.json`.
+| Шаг | Действие | Output | Test | Owner |
+|---|---|---|---|---|
+| P1 | `<action>` | `<output>` | `<test>` | `<model/cli>` |

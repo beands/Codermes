@@ -1,27 +1,27 @@
-# Security And Verification
+# Security и проверка
 
-HermesCoder requires evidence before reporting success or pushing changes.
+HermesCoder требует evidence перед сообщением об успехе и перед публикацией изменений.
 
-## Required Checks
+## Обязательные проверки
 
-- Verify repository structure with `bash verify.sh`.
-- Validate `manifest.json`.
-- Test the release archive.
-- Check archive checksum.
-- Run available project tests, lint, typecheck and build commands.
-- Run secret and prompt-injection checks before publishing.
+- Проверить структуру репозитория: `bash verify.sh`.
+- Проверить `manifest.json`.
+- Проверить release archive.
+- Проверить checksum.
+- Запустить доступные tests, lint, typecheck и build.
+- Перед публикацией выполнить secret checks и prompt-injection review.
 
-## Agentic Security
+## Agentic security
 
-Review:
+Проверяйте:
 
-- prompt injection in Markdown, text, JSON and YAML;
-- memory poisoning attempts;
-- broad agent permissions;
+- prompt injection в Markdown, text, JSON и YAML;
+- memory poisoning;
+- слишком широкие agent permissions;
 - multi-agent communication;
-- production credentials and environment files;
-- Git branch and push behavior.
+- production credentials и environment files;
+- Git branch и push behavior.
 
 ## Evidence
 
-Reports should include actual command output, screenshots for UI changes, request/response samples for API changes, and exact blockers when checks cannot run.
+Отчет должен содержать реальные команды и результат. Для UI нужны screenshots, для API — request/response, для blockers — точное описание причины и что нужно от человека.

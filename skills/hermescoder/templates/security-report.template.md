@@ -1,44 +1,29 @@
-# Security Report
+# Security-отчет
 
-## Summary
+Задача: `<task>`
+Репозиторий: `<repo>`
+Ветка: `<branch>`
+Дата: `<date>`
 
-- Request ID: `<R1>`
-- Repo: `<repo>`
-- Risk level: `<low|medium|high>`
-- Push recommendation: `<allow|block>`
+## Проверки
 
-## Traditional checks
-
-| Check | Command | Result | Notes |
-|---|---|---|---|
-| Secrets in diff | `git diff | grep ...` | ... | ... |
-| Tracked sensitive files | `git ls-files ...` | ... | ... |
-| Dependency audit | `<npm audit/pip-audit/etc>` | ... | ... |
-| OWASP quick scan | `<grep patterns>` | ... | ... |
-
-## Agentic checks
-
-| ASI | Check | Result | Notes |
-|---|---|---|---|
-| ASI01 | Prompt/goal hijack | ... | ... |
-| ASI02 | Tool misuse | ... | ... |
-| ASI03 | Identity abuse | ... | ... |
-| ASI04 | Memory poisoning | ... | ... |
-| ASI05 | Supply chain | ... | ... |
-| ASI06 | Rogue agents | ... | ... |
-| ASI07 | Data leakage | ... | ... |
-| ASI08 | Orchestration manipulation | ... | ... |
-| ASI09 | Logging | ... | ... |
-| ASI10 | Agent communication | ... | ... |
+| Область | Evidence | Статус |
+|---|---|---|
+| Secrets | `<command/output>` | `<pass/fail/skipped>` |
+| Dependencies | `<command/output>` | `<pass/fail/skipped>` |
+| Prompt injection | `<command/output>` | `<pass/fail/skipped>` |
+| Memory poisoning | `<command/output>` | `<pass/fail/skipped>` |
+| Agent permissions | `<command/output>` | `<pass/fail/skipped>` |
+| Multi-agent communication | `<command/output>` | `<pass/fail/skipped>` |
 
 ## Findings
 
-- `<finding>`
+- `<finding or none>`
 
-## Blockers
+## Риски
 
-- `<blocker or none>`
+- `<risk or none>`
 
-## Required before push
+## Итог
 
-- `<action or none>`
+Статус: `<PASSED|FAILED|BLOCKED>`

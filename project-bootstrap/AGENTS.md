@@ -1,20 +1,31 @@
 # AGENTS.md
 
-This repository is managed by Hermes Agent with the global `hermescoder` skill.
+Этот репозиторий обслуживается Hermes Agent с глобальным skill `hermescoder`.
 
-## Project
+## Язык проекта
 
-Briefly describe:
+Основной язык общения с пользователем — русский.
 
-- product purpose;
-- main users;
-- key scenarios;
+Агент должен:
+
+- отвечать на русском языке по умолчанию;
+- писать планы, отчеты, риски и финальные сообщения на русском;
+- оставлять команды, имена файлов, API-поля, логи и ошибки инструментов в исходном виде;
+- переключаться на другой язык только по явному запросу пользователя.
+
+## Проект
+
+Заполните для конкретного проекта:
+
+- назначение продукта;
+- основные пользователи;
+- ключевые сценарии;
 - tech stack;
-- external services.
+- внешние сервисы.
 
-## Commands
+## Команды
 
-Fill these for the project:
+Заполните для проекта:
 
 - Install: `...`
 - Dev: `...`
@@ -23,52 +34,52 @@ Fill these for the project:
 - Typecheck: `...`
 - Build: `...`
 
-## Structure
+## Структура
 
-- `src/` — main code
-- `docs/` — documentation
-- `tests/` — tests
-- `scripts/` — safe helper scripts
-- `.hermes/state/` — local non-committed task state
+- `src/` — основной код
+- `docs/` — документация
+- `tests/` — тесты
+- `scripts/` — безопасные helper-скрипты
+- `.hermes/state/` — локальное состояние задач, не для commit
 
-## Mandatory Hermes workflow
+## Обязательный workflow Hermes
 
-For every assigned task:
+Для каждой задачи:
 
-1. Read this file first.
-2. Run workstation gate.
-3. Read `~/code/memory.md` if it exists.
-4. Do not edit before plan mode.
-5. Create multiple plans for non-trivial tasks:
+1. Сначала прочитать этот файл.
+2. Выполнить workstation gate.
+3. Прочитать `~/code/memory.md`, если файл существует.
+4. Не редактировать файлы до plan mode.
+5. Для нетривиальных задач создать несколько планов:
    - Plan A: safe incremental
    - Plan B: parallel multi-agent
    - Plan C: minimal patch
    - Plan D: security-first
-6. Select one plan and record why.
-7. Route subtasks between Shell, Kimi Code, Codex/OpenAI and API models.
-8. Implement only selected plan items.
-9. Verify every plan item.
-10. Run available checks.
-11. Run secret/security checks before report.
-12. Report result to Telegram/agent chat.
-13. Wait for explicit approval before pushing to the configured Git remote.
-14. Push only to a new date-prefixed branch.
+6. Выбрать один план и записать причину выбора.
+7. Распределить подзадачи между Shell, Kimi Code, Codex/OpenAI и API models.
+8. Реализовывать только пункты выбранного плана.
+9. Проверять каждый пункт плана.
+10. Запустить доступные проверки.
+11. Перед отчетом выполнить secret/security checks.
+12. Отправить результат в Telegram/agent chat на русском языке.
+13. Ждать явного approval перед push в настроенный Git remote.
+14. Push делать только в новую ветку с date prefix.
 
-## Branching
+## Ветки
 
-Local work branch:
+Локальная рабочая ветка:
 
 ```text
 work/<YYYYMMDD>-<task-slug>
 ```
 
-Final Git branch after approval:
+Финальная Git-ветка после approval:
 
 ```text
 <type>/<YYYYMMDD>-<task-slug>
 ```
 
-Never push directly to:
+Никогда не делай push напрямую в:
 
 - `main`
 - `master`
@@ -76,22 +87,22 @@ Never push directly to:
 - `production`
 - `release/*`
 
-## Forbidden without explicit approval
+## Запрещено без явного approval
 
-- deleting files/directories;
-- database migrations;
-- production config changes;
-- deploy;
-- force push;
-- changing domains, payments, access rights;
-- adding new external services;
-- modifying secrets;
-- broad agent permissions;
-- memory/routing/tool changes.
+- удалять файлы или директории;
+- выполнять database migrations;
+- менять production config;
+- делать deploy;
+- делать force push;
+- менять домены, payments, access rights;
+- добавлять новые внешние сервисы;
+- менять secrets;
+- расширять agent permissions;
+- менять memory/routing/tool settings.
 
 ## Secrets
 
-Do not read, print or commit:
+Не читать, не печатать и не коммитить:
 
 - `.env*`
 - private keys
@@ -100,32 +111,32 @@ Do not read, print or commit:
 - production credentials
 - user personal data
 
-## Checks
+## Проверки
 
-Before final report, run available checks:
+Перед финальным отчетом запусти доступные проверки:
 
 ```bash
 git diff --check
 git status --short
 ```
 
-Also run project-specific commands if present:
+Также запускай project-specific команды, если они есть:
 
 - Node.js: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`
 - Python: `pytest`, `ruff check .`
 - Flutter: `flutter analyze`, `flutter test`, `flutter build apk --debug`
 
-## Verification evidence
+## Evidence
 
-- Code: test/lint/build output.
-- UI: screenshots of changed screens.
-- API: actual request/response.
-- Docs: rendered/validated markdown and diff.
+- Code: вывод test/lint/build.
+- UI: screenshots измененных экранов.
+- API: реальные request/response.
+- Docs: проверенный markdown и diff.
 - Security: quick security check.
 
 ## Push approval
 
-Valid approval commands:
+Разрешением на push считаются только команды:
 
 - `загружай`
 - `можно пушить`
@@ -134,4 +145,4 @@ Valid approval commands:
 - `отправить в git`
 - `публикуй ветку`
 
-Short answers like `ок`, `да`, `норм` are not push approval.
+Короткие ответы вроде `ок`, `да`, `норм` не являются разрешением на push.

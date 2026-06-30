@@ -1,37 +1,37 @@
-# Installation
+# Установка
 
-Clone the repository locally:
+Склонируйте репозиторий:
 
 ```bash
 git clone <repo-url> hermescoder
 cd hermescoder
 ```
 
-Verify before installation:
+Перед установкой запустите проверку:
 
 ```bash
 bash verify.sh
 ```
 
-Install on Unix-like shells:
+Установка через Unix-like shell:
 
 ```bash
 bash install.sh
 ```
 
-Install on Windows PowerShell:
+Установка через Windows PowerShell:
 
 ```powershell
 .\install.ps1
 ```
 
-Default install path:
+Путь установки по умолчанию:
 
 ```text
 ~/.hermes/skills/beandsmedia/hermescoder/
 ```
 
-To override the install path:
+Можно указать свой путь:
 
 ```bash
 HERMESCODER_INSTALL_DIR="$HOME/.codex/skills/hermescoder" bash install.sh
@@ -41,3 +41,5 @@ HERMESCODER_INSTALL_DIR="$HOME/.codex/skills/hermescoder" bash install.sh
 $env:HERMESCODER_INSTALL_DIR="$HOME\.codex\skills\hermescoder"
 .\install.ps1
 ```
+
+После установки перезапустите агента или попросите его заново загрузить список skills.

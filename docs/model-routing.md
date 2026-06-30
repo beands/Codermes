@@ -1,22 +1,32 @@
-# Model Routing
+# Маршрутизация моделей
 
-HermesCoder uses the cheapest capable model by default and escalates only when risk or complexity requires it.
+HermesCoder использует принцип cheapest capable model: сначала выбирается самый дешевый инструмент, который достаточно надежен для подзадачи. Эскалация к сильной модели выполняется только при риске или сложности.
 
-## Default Roles
+## Роли
 
-- Hermes Supervisor: task lifecycle, plan selection, reports and approval gates.
-- Shell/CLI: Git facts, tests, lint, build, archive and checksum verification.
-- Kimi Explore: read-only repository analysis.
-- Kimi Coder: simple or medium implementation tasks.
-- Codex/OpenAI CLI: complex code, backend work, refactors, failing tests and integration.
-- Cheap API model: Markdown, JSON, YAML and status reports.
-- Strong API model: architecture review, security review and high-risk final review.
+- Hermes Supervisor — жизненный цикл задачи, выбор плана, отчеты и approval gates.
+- Shell/CLI — факты Git, tests, lint, build, архивы и checksum.
+- Kimi Explore — read-only анализ репозитория.
+- Kimi Coder — простые и средние правки.
+- Codex/OpenAI CLI — сложный код, backend, refactor, failing tests и integration.
+- Cheap API model — Markdown, JSON, YAML и status reports.
+- Strong API model — architecture review, security review и high-risk final review.
 
-## Escalation
+## Когда повышать уровень модели
 
-Escalate to Codex or a strong review model when work touches auth, payments, permissions, secrets, database schemas, agent tools, memory, Telegram approval flow, or when tests fail twice.
+Эскалируйте задачу к Codex или strong review model, если изменения касаются:
 
-The executable routing matrix is in:
+- auth;
+- payments;
+- permissions;
+- secrets;
+- database schema;
+- agent tools;
+- memory;
+- Telegram approval flow;
+- повторно падающих tests.
+
+Исполняемая routing matrix находится здесь:
 
 ```text
 skills/hermescoder/templates/model-routing.matrix.yaml

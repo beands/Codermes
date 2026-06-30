@@ -2,43 +2,48 @@
 
 ![HermesCoder AI Code](hermesaicode.png)
 
-HermesCoder is a free global coding and orchestration skill for AI agents working in local Git projects. It standardizes how Hermes, Codex CLI, Kimi Code, Cursor, Claude Code, OpenCode, Devin, Kiro and other agents plan, route, implement, verify and publish work.
+**Основной язык проекта: русский.** Агенты, использующие этот репозиторий и skill `hermescoder`, должны общаться с пользователем на русском языке по умолчанию. Английский используется только для кода, команд, логов, API-имен, ошибок инструментов или если пользователь явно попросил другой язык.
 
-HermesCoder is not tied to Gitea. Gitea is only one supported Git remote alongside GitHub, GitLab, Forgejo and bare Git servers.
+English overview: [docs/en/README.md](docs/en/README.md)
 
-## What It Solves
+HermesCoder — бесплатный глобальный skill и workflow для AI-разработки в локальных Git-проектах. Он задает единый порядок работы для Hermes Agent, Codex CLI, Kimi Code, Cursor, Claude Code, OpenCode, Devin, Kiro и других AI-агентов: принять задачу, изучить проект, составить план, выбрать подходящую модель/CLI, реализовать, проверить, отчитаться и публиковать изменения только после явного разрешения.
 
-AI coding agents often jump straight into edits, use one model for every task, skip evidence, or push changes before approval. HermesCoder turns a local repository task into a disciplined workflow:
+HermesCoder не является skill только для Gitea. Gitea — это один из поддерживаемых Git remote наряду с GitHub, GitLab, Forgejo и bare Git server.
+
+## Зачем нужен HermesCoder
+
+AI-агенты часто сразу переходят к правкам, используют одну модель для всего, пропускают проверку результата или пытаются отправить изменения без подтверждения. HermesCoder превращает работу с задачей в управляемый процесс:
 
 ```text
-TASK INTAKE
--> WORKSTATION GATE
--> MEMORY + STATE LOAD
--> REPO DISCOVERY
--> CONTEXT SCAN
--> PLAN MODE
--> MODEL ROUTING
--> IMPLEMENTATION
--> VERIFICATION
--> SECURITY CHECKS
--> APPROVAL
--> DATE-PREFIXED GIT BRANCH
--> COMMIT SERIES
--> PUSH TO CONFIGURED REMOTE
--> FINAL REPORT
+ПРИЕМ ЗАДАЧИ
+-> ПРОВЕРКА РАБОЧЕЙ СТАНЦИИ
+-> ЗАГРУЗКА ПАМЯТИ И STATE
+-> ИЗУЧЕНИЕ РЕПОЗИТОРИЯ
+-> СКАН КОНТЕКСТА
+-> РЕЖИМ ПЛАНА
+-> МАРШРУТИЗАЦИЯ МОДЕЛЕЙ
+-> РЕАЛИЗАЦИЯ
+-> ПРОВЕРКА
+-> SECURITY-ПРОВЕРКИ
+-> ОТЧЕТ
+-> ЯВНОЕ РАЗРЕШЕНИЕ
+-> ВЕТКА С ДАТОЙ
+-> СЕРИЯ КОММИТОВ
+-> PUSH В НАСТРОЕННЫЙ REMOTE
+-> ФИНАЛЬНЫЙ ОТЧЕТ
 ```
 
-## Core Skill
+## Основной skill
 
-The installable skill lives at:
+Устанавливаемый skill находится здесь:
 
 ```text
 skills/hermescoder/
 ```
 
-The internal workflow is called Hermes Project Flow. The public package and skill identity are HermesCoder.
+Внутренний workflow называется **Hermes Project Flow**. Публичное имя пакета и skill — **HermesCoder**.
 
-## Supported Agents And CLIs
+## Поддерживаемые агенты и CLI
 
 - Hermes Agent
 - Codex CLI / OpenAI CLI
@@ -48,9 +53,9 @@ The internal workflow is called Hermes Project Flow. The public package and skil
 - OpenCode
 - Devin
 - Kiro
-- Other agents that can read a `SKILL.md` file and linked references
+- Любой AI-агент, который умеет читать `SKILL.md` и связанные reference-файлы
 
-## Supported Git Remotes
+## Поддерживаемые Git remote
 
 - GitHub
 - GitLab
@@ -58,53 +63,61 @@ The internal workflow is called Hermes Project Flow. The public package and skil
 - Forgejo
 - Bare Git server
 
-## Install
+## Установка
 
-From a cloned repository:
+Из клонированного репозитория:
 
 ```bash
 bash verify.sh
 bash install.sh
 ```
 
-Default install path:
+Путь установки по умолчанию:
 
 ```text
 ~/.hermes/skills/beandsmedia/hermescoder/
 ```
 
-On Windows PowerShell:
+Windows PowerShell:
 
 ```powershell
 .\install.ps1
 ```
 
-## Add To A Local Project
+## Подключение к локальному проекту
 
-Copy the project bootstrap file into a local Git repository:
+Скопируйте bootstrap-файл в локальный Git-проект:
 
 ```bash
 cp project-bootstrap/AGENTS.md /path/to/project/AGENTS.md
 ```
 
-Then ask your agent to use HermesCoder before editing that project.
+После этого попросите агента использовать HermesCoder перед любыми правками проекта.
 
-## Verify
-
-Run:
+## Проверка
 
 ```bash
 bash verify.sh
 python -m json.tool manifest.json
 ```
 
-The verification script checks required files, manifest validity, archive checksum, old forbidden names, required references, required templates and basic script structure.
+`verify.sh` проверяет структуру репозитория, валидность manifest, архив, checksum, обязательные references/templates/scripts и отсутствие старых Gitea-specific названий.
 
-## Approval Policy
+## Правило языка для агентов
 
-HermesCoder requires explicit approval before pushing to any configured Git remote. Short answers such as `ok`, `yes` or `looks good` are not push approval.
+Агент должен:
 
-Valid push approval commands are:
+- отвечать пользователю на русском языке по умолчанию;
+- писать планы, отчеты, риски и финальные сообщения на русском;
+- оставлять команды, имена файлов, API-поля и ошибки инструментов в исходном виде;
+- переключаться на другой язык только по явному запросу пользователя;
+- не считать короткие ответы вроде `ок`, `да`, `норм` разрешением на push.
+
+## Approval перед push
+
+HermesCoder запрещает push в любой Git remote без явного разрешения.
+
+Разрешением считаются только такие команды:
 
 - `approve push`
 - `загружай`
@@ -113,20 +126,21 @@ Valid push approval commands are:
 - `отправить в git`
 - `публикуй ветку`
 
-## Documentation
+## Документация
 
-- [Architecture](docs/architecture.md)
-- [Installation](docs/installation.md)
-- [Usage](docs/usage.md)
-- [Model routing](docs/model-routing.md)
-- [Agent loading](docs/agent-loading.md)
-- [Security and verification](docs/security-and-verification.md)
+- [Архитектура](docs/architecture.md)
+- [Установка](docs/installation.md)
+- [Использование](docs/usage.md)
+- [Маршрутизация моделей](docs/model-routing.md)
+- [Загрузка в агентов и CLI](docs/agent-loading.md)
+- [Security и проверка](docs/security-and-verification.md)
 
-## Repository Layout
+## Структура репозитория
 
 ```text
 .
 ├── README.md
+├── hermesaicode.png
 ├── manifest.json
 ├── install.sh
 ├── install.ps1
@@ -144,7 +158,7 @@ Valid push approval commands are:
         └── local-skill-notes/
 ```
 
-## Author
+## Автор
 
 BeAnds Media
 https://beands-media.ru
