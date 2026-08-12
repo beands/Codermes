@@ -43,14 +43,15 @@
 
 7. Выбери лучший план и объясни почему.
 
-8. Model routing:
-   - раздели задачи по cheapest capable model;
-   - Shell используй для фактов;
-   - Kimi Explore — для read-only анализа;
-   - Kimi Coder — для простых и средних правок;
-   - Codex — для сложного кода, backend, refactor и failing tests;
-   - Cheap API — для markdown/json/yaml/reports;
-   - Strong API — для architecture/security/final high-risk review.
+8. Model routing (capability-based, см. references/05 + templates/capability-mapping.yaml):
+   - раздели задачи по cheapest capable capability;
+   - shell — для фактов;
+   - explorer (default: Kimi Explore) — для read-only анализа;
+   - coder (default: Kimi Coder) — для простых и средних правок;
+   - complex_coder (default: Codex) — для сложного кода, backend, refactor и failing tests;
+   - cheap_api (default: Cheap API) — для markdown/json/yaml/reports;
+   - strong_reviewer (default: Strong API) — для architecture/security/final high-risk review;
+   - конкретные имена береги из capability-mapping.yaml и могут быть переопределены под среду (Claude Code, Cursor, Ollama и т.д.).
 
 9. Implementation:
    - используй локальную work branch/worktree;
@@ -72,7 +73,7 @@
    - push status должен быть `not pushed`.
 
 13. Ожидание явного approval:
-   - допустимые команды: `загружай`, `approve push`, `можно пушить`, `push to git`, `отправить в git`, `публикуй ветку`;
+   - допустимые команды и правила identity — из `config/approval.yaml` (например `загружай`, `approve push`, `можно пушить`);
    - проверь identity отправителя, если канал это поддерживает.
 
 14. Git delivery:

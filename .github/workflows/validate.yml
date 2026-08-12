@@ -11,7 +11,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate repository
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install validation deps
+        run: pip install jsonschema pyyaml
+
+      - name: Validate repository structure
         run: bash verify.sh
 
       - name: Validate manifest JSON
@@ -22,3 +30,37 @@ jobs:
 
       - name: Verify checksum
         run: cd dist && sha256sum -c SHA256SUMS
+
+  templates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install validation deps
+        run: pip install jsonschema pyyaml
+
+      - name: Validate templates, schemas and cross-references
+        run: python3 scripts/validate-templates.py
+
+  scenarios:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install validation deps
+        run: pip install jsonschema pyyaml
+
+      - name: Run regression scenarios
+        run: python3 tests/run-scenarios.py

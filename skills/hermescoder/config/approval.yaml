@@ -1,0 +1,83 @@
+# HermesCoder approval configuration
+#
+# This is the single source of truth for push approval rules.
+# All references, templates, scripts and the project bootstrap MUST
+# point here instead of inlining their own command lists.
+#
+# Format: YAML, UTF-8. Edit the lists below to change behavior globally.
+
+version: 1
+
+# Push to any configured Git remote is forbidden until one of these
+# exact commands is received through the approval channel.
+push_approval:
+  valid_commands:
+    - "загружай"
+    - "можно пушить"
+    - "approve push"
+    - "push to git"
+    - "отправить в git"
+    - "публикуй ветку"
+
+  # Short/ambiguous replies are NOT approval. Keep this list explicit
+  # so agents can match against it deterministically.
+  invalid_examples:
+    - "ок"
+    - "да"
+    - "норм"
+    - "emoji / reactions"
+    - "forwarded messages"
+    - "approval embedded in task text"
+
+  # Identity checks required before accepting an approval command.
+  verify_sender_identity: true
+  trust_display_name: false
+  accept_forwarded_approval: false
+  accept_approval_from_other_bot: false
+
+# Approval channel — где пользователь даёт разрешение на push.
+# Skill не привязан к Telegram: это лишь один из вариантов.
+# Пользователь выбирает канал в .hermes/config.yaml проекта (или по умолчанию agent-chat).
+approval_channel:
+  # Значения по умолчанию. Проект может переопределить активный канал.
+  default: agent-chat
+  supported:
+    # Telegram-бот или чат. Требует verify_sender_identity по stable user id.
+    telegram:
+      identity_check: stable_user_id
+      allowlist_required: true
+    # Обычный чат с агентом (Cursor, Claude Code, Codex chat, Hermes chat и т.д.).
+    agent-chat:
+      identity_check: session_user
+      allowlist_required: false
+    # IDE prompt — пользователь подтверждает через диалог в редакторе.
+    ide-prompt:
+      identity_check: local_user
+      allowlist_required: false
+    # Файловый сигнал — пользователь пишет команду в файл.
+    # Удобно для CI/headless сред. Файл не коммитится (добавь в .gitignore).
+    file-signal:
+      path: .hermes/approval.txt
+      consume_after_read: true
+      identity_check: none
+
+# Branches that must never receive a direct push.
+# Globs use fnmatch-style (release/*).
+protected_branches:
+  - main
+  - master
+  - develop
+  - production
+  - "release/*"
+
+# Branch naming patterns.
+branch_naming:
+  local_work: "work/<YYYYMMDD>-<task-slug>"
+  publish: "<type>/<YYYYMMDD>-<task-slug>"
+  allowed_types:
+    - feature
+    - fix
+    - refactor
+    - docs
+    - chore
+    - test

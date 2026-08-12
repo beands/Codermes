@@ -148,3 +148,7 @@ Return:
 - checks;
 - security status;
 - manual review notes.
+
+## Journal на каждом шаге
+
+Каждый шаг state machine выше должен дополнительно записывать событие в task journal (`.hermes/history/`, см. `references/13-task-journal-and-resume.md`). Journal — основа для resume-after-restart и rollback. Используй `scripts/task-journal.sh` (или `.ps1`) с `append`.

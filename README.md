@@ -117,14 +117,7 @@ python -m json.tool manifest.json
 
 HermesCoder запрещает push в любой Git remote без явного разрешения.
 
-Разрешением считаются только такие команды:
-
-- `approve push`
-- `загружай`
-- `можно пушить`
-- `push to git`
-- `отправить в git`
-- `публикуй ветку`
+Единый источник правил — `skills/hermescoder/config/approval.yaml`. Разрешением считаются только команды из `push_approval.valid_commands` (например `approve push`, `загружай`, `можно пушить`, `push to git`, `отправить в git`, `публикуй ветку`). Защищённые ветки и недопустимые ответы тоже описаны в config.
 
 ## Документация
 
@@ -155,6 +148,7 @@ HermesCoder запрещает push в любой Git remote без явного
         ├── references/
         ├── templates/
         ├── scripts/
+        ├── config/
         └── local-skill-notes/
 ```
 

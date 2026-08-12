@@ -3,7 +3,7 @@
   "displayName": "HermesCoder",
   "workflowName": "Hermes Project Flow",
   "slug": "hermescoder",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Бесплатный глобальный AI coding workflow на русском языке для планирования, маршрутизации моделей, реализации, проверки и публикации задач в локальных Git-проектах через Hermes, Kimi Code, Codex/OpenAI CLI, Cursor, Claude Code, OpenCode, Devin, Kiro, API-модели и shell-инструменты.",
   "author": {
     "name": "BeAnds Media",
@@ -14,8 +14,8 @@
   "skillPath": "skills/hermescoder",
   "installPath": "~/.hermes/skills/beandsmedia/hermescoder/",
   "archive": {
-    "file": "dist/hermescoder-skill-v2.1.0.zip",
-    "sha256": "961c4e6b635026b8148023d570a432194ac7f9108a48352ce118909df9fa4ad8"
+    "file": "dist/hermescoder-skill-v2.2.0.zip",
+    "sha256": "2db596e0f46a4f517270d5e093d6bae316a3d46401c344a0cbcf17d9c30c21a4"
   },
   "supportedRemotes": [
     "GitHub",
@@ -55,7 +55,9 @@
       "node",
       "npm",
       "pytest",
-      "flutter"
+      "flutter",
+      "jsonschema",
+      "pyyaml"
     ]
   }
 }

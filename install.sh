@@ -3,8 +3,6 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MANIFEST="$ROOT_DIR/manifest.json"
-ARCHIVE_REL="dist/hermescoder-skill-v2.1.0.zip"
-ARCHIVE="$ROOT_DIR/$ARCHIVE_REL"
 DEST="${HERMESCODER_INSTALL_DIR:-$HOME/.hermes/skills/beandsmedia/hermescoder}"
 
 need_bin() {
@@ -46,6 +44,20 @@ if [ ! -f "$MANIFEST" ]; then
   exit 1
 fi
 
+# Derive archive path/version dynamically from manifest.json.
+ARCHIVE_REL="$($PYTHON_CMD - <<'PY'
+import json
+print(json.load(open("manifest.json", encoding="utf-8"))["archive"]["file"])
+PY
+)"
+VERSION="$($PYTHON_CMD - <<'PY'
+import json
+print(json.load(open("manifest.json", encoding="utf-8"))["version"])
+PY
+)"
+ARCHIVE="$ROOT_DIR/$ARCHIVE_REL"
+ARCHIVE_ROOT="hermescoder-skill-v${VERSION}"
+
 if [ ! -f "$ARCHIVE" ]; then
   echo "ERROR: archive not found: $ARCHIVE_REL"
   exit 1
@@ -78,7 +90,7 @@ with zipfile.ZipFile("$ARCHIVE") as z:
     z.extractall("$TMP_DIR")
 PY
 fi
-SRC="$TMP_DIR/hermescoder-skill-v2.1.0/skills/hermescoder"
+SRC="$TMP_DIR/$ARCHIVE_ROOT/skills/hermescoder"
 
 if [ ! -f "$SRC/SKILL.md" ]; then
   echo "ERROR: unpacked archive does not contain skills/hermescoder/SKILL.md"

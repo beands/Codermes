@@ -1,0 +1,121 @@
+# HermesCoder capability mapping
+#
+# Routing в HermesCoder строится от CAPABILITIES (ролей), а не от имён конкретных
+# CLI. Это позволяет одному и тому же skill работать с любой средой: Kimi Code,
+# Codex, Claude Code, Cursor, Gemini, локальными Ollama-моделями или связкой.
+#
+# Логика:
+#   1. task class -> capability (см. references/05-model-routing.md, task_classes)
+#   2. capability -> конкретный agent (берётся отсюда, из defaults)
+#   3. пользователь переопределяет agents.* под свою среду в локальной копии
+#
+# Обратная совместимость: defaults подобраны так, чтобы среда "Kimi + Codex"
+# продолжала работать без изменений.
+
+version: 1
+default_policy: cheapest_capable_model
+
+# Роли (capabilities). Каждая роль имеет default-агента и fallback.
+# Сильная/дорогая модель используется только при escalation (см. escalate_when).
+capabilities:
+  supervisor:
+    description: "Жизненный цикл задачи, выбор плана, approval gate, финальное решение."
+    default: hermes-supervisor
+    fallback: null
+    modes: [read-only, write]
+
+  explorer:
+    description: "Read-only анализ репозитория: карта, зависимости, поиск файлов, тесты."
+    default: kimi-explore
+    fallback: shell-cli
+    modes: [read-only]
+
+  coder:
+    description: "Простые и средние правки: UI polish, docs, тесты, repetitive updates, simple bug fixes."
+    default: kimi-coder
+    fallback: codex
+    modes: [write]
+
+  complex_coder:
+    description: "Сложная реализация: backend/API, refactoring, failing tests, integration."
+    default: codex
+    fallback: kimi-coder
+    modes: [write, fix-loop, worktree]
+
+  cheap_api:
+    description: "Структурированный текст/данные: summaries, markdown, JSON/YAML, changelogs, черновики отчётов."
+    default: cheap-api-model
+    fallback: kimi-coder
+    modes: [write]
+
+  strong_reviewer:
+    description: "Architecture/security review, auth/payment/db risk, финальный high-risk diff review."
+    default: strong-api-model
+    fallback: codex
+    modes: [review-only]
+
+  shell:
+    description: "Детерминированные факты и проверки: git, rg, find, package manager, lint/test/build."
+    default: shell-cli
+    fallback: null
+    modes: [command]
+
+# Mapping task class -> capability (зеркало таблицы в references/05-model-routing.md).
+task_class_to_capability:
+  repo_exploration: explorer
+  docs_markdown_json: cheap_api
+  simple_frontend: coder
+  complex_frontend_state: complex_coder
+  backend_feature: complex_coder
+  auth_security_payment: complex_coder   # review: strong_reviewer
+  database_migration: complex_coder      # review: strong_reviewer
+  tests_generation: coder
+  failing_tests: complex_coder
+  large_refactor: complex_coder          # review: strong_reviewer
+  security_audit: shell                  # + strong_reviewer
+  agentic_security_review: strong_reviewer
+  status_report: cheap_api
+  final_review: strong_reviewer
+  git_publish: shell
+
+# Default-среда "из коробки": Kimi Code + Codex/OpenAI CLI + API models.
+# Имена здесь — те же идентификаторы, что в model-routing.matrix.yaml.
+agents:
+  hermes-supervisor:
+    capabilities: [supervisor]
+  kimi-explore:
+    capabilities: [explorer]
+  kimi-coder:
+    capabilities: [coder, cheap_api]
+  codex:
+    capabilities: [complex_coder, coder, strong_reviewer]
+  cheap-api-model:
+    capabilities: [cheap_api]
+  strong-api-model:
+    capabilities: [strong_reviewer]
+  shell-cli:
+    capabilities: [shell]
+
+  # --- Примеры переопределения под другую среду (раскомментируйте) ---
+  # Claude Code покрывает coder + complex_coder:
+  # claude-code:
+  #   capabilities: [coder, complex_coder]
+  # Cursor — простой coder:
+  # cursor:
+  #   capabilities: [coder]
+  # Локальная Ollama-модель как cheap_api:
+  # ollama-local:
+  #   capabilities: [cheap_api]
+
+# Когда эскалировать к strong_reviewer / complex_coder.
+escalate_when:
+  - tests_fail_twice
+  - touches_auth_or_payments
+  - changes_database_schema
+  - modifies_security_permissions
+  - modifies_agent_memory_or_tools
+  - modifies_approval_flow
+  - modifies_telegram_approval_flow
+  - changes_more_than_20_files
+  - secrets_detected
+  - user_explicitly_requests_deep_review

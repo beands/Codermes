@@ -112,12 +112,9 @@ escalate_when:
   - user_explicitly_requests_deep_review
 
 approval_gate:
+  # Все правила approval вынесены в единый источник:
+  # skills/hermescoder/config/approval.yaml
+  # Не дублируйте valid_commands и protected_branches здесь.
   push_requires_explicit_approval: true
-  verify_telegram_sender_id: true
-  valid_commands:
-    - загружай
-    - можно пушить
-    - approve push
-    - push to git
-    - отправить в git
-    - публикуй ветку
+  verify_sender_identity: true
+  config_ref: config/approval.yaml

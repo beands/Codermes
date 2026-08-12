@@ -61,11 +61,13 @@
 9. Проверять каждый пункт плана.
 10. Запустить доступные проверки.
 11. Перед отчетом выполнить secret/security checks.
-12. Отправить результат в Telegram/agent chat на русском языке.
+12. Отправить результат через настроенный approval channel (по умолчанию — agent chat; поддерживаются Telegram, IDE prompt, file-signal) на русском языке.
 13. Ждать явного approval перед push в настроенный Git remote.
 14. Push делать только в новую ветку с date prefix.
 
 ## Ветки
+
+Шаблоны имён веток и защищённые ветки берутся из `config/approval.yaml` глобального skill.
 
 Локальная рабочая ветка:
 
@@ -79,13 +81,7 @@ work/<YYYYMMDD>-<task-slug>
 <type>/<YYYYMMDD>-<task-slug>
 ```
 
-Никогда не делай push напрямую в:
-
-- `main`
-- `master`
-- `develop`
-- `production`
-- `release/*`
+Никогда не делай push напрямую в защищённые ветки (`config/approval.yaml` → `protected_branches`): `main`, `master`, `develop`, `production`, `release/*`.
 
 ## Запрещено без явного approval
 

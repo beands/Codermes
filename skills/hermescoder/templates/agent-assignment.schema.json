@@ -64,14 +64,26 @@
           },
           "owner": {
             "type": "string",
-            "enum": [
-              "hermes-supervisor",
-              "shell-cli",
-              "kimi-explore",
-              "kimi-coder",
-              "codex",
-              "cheap-api-model",
-              "strong-api-model"
+            "description": "Capability id (preferred) or a concrete agent name from capability-mapping.yaml agents.",
+            "anyOf": [
+              { "enum": [
+                "supervisor",
+                "explorer",
+                "coder",
+                "complex_coder",
+                "cheap_api",
+                "strong_reviewer",
+                "shell"
+              ] },
+              { "enum": [
+                "hermes-supervisor",
+                "shell-cli",
+                "kimi-explore",
+                "kimi-coder",
+                "codex",
+                "cheap-api-model",
+                "strong-api-model"
+              ] }
             ]
           },
           "mode": {

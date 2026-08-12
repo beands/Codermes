@@ -6,13 +6,7 @@ Publish completed and verified changes to the configured Git remote only after e
 
 ## Branch policy
 
-Never push directly to:
-
-- `main`
-- `master`
-- `develop`
-- `production`
-- `release/*`
+Защищённые ветки берутся из `config/approval.yaml` → `protected_branches`. По умолчанию never push directly to: `main`, `master`, `develop`, `production`, `release/*`.
 
 ## Branch naming
 
@@ -43,7 +37,7 @@ This branch may contain uncommitted or draft work. Do not push it.
 
 ## Publish after approval
 
-After Telegram approval:
+После явного approval через настроенный approval channel:
 
 ```bash
 git status --short

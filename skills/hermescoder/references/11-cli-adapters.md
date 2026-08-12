@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Normalize how Hermes calls Kimi Code, Codex/OpenAI CLI, API models and shell.
+Normalize how Hermes calls capabilities (explorer, coder, complex_coder, cheap_api, strong_reviewer, shell). Конкретные CLI ниже — примеры адаптеров; сопоставление capability → agent берётся из `templates/capability-mapping.yaml`.
 
 ## General adapter rules
 
@@ -12,8 +12,11 @@ Normalize how Hermes calls Kimi Code, Codex/OpenAI CLI, API models and shell.
 - Ask read-only agents to return structured summaries.
 - Ask write agents to modify only assigned files.
 - Every sub-agent output must include changed files, checks and risks.
+- Используй capability в prompt («You are the explorer agent...»), а не захардкоженное имя CLI — так один prompt работает с любой средой.
 
 ## Kimi Code Explore
+
+Capability: `explorer` (default adapter). Заменяется любым read-only агентом из mapping.
 
 Mode: read-only.
 
@@ -46,6 +49,8 @@ kimi --print "<prompt>"
 
 ## Kimi Code Coder
 
+Capability: `coder` (default adapter).
+
 Mode: write for low/medium-risk edits.
 
 Prompt:
@@ -67,6 +72,8 @@ Assigned step:
 ```
 
 ## Codex / OpenAI CLI
+
+Capability: `complex_coder` (default adapter). Также покрывает `coder` и `strong_reviewer` как fallback.
 
 Mode: complex implementation, fix-loop, review.
 
@@ -96,6 +103,8 @@ Use Codex for:
 
 ## Cheap API model
 
+Capability: `cheap_api` (default adapter).
+
 Use for structured text/data only.
 
 Prompt:
@@ -110,6 +119,8 @@ Input:
 ```
 
 ## Strong API model
+
+Capability: `strong_reviewer` (default adapter).
 
 Use for high-risk review.
 

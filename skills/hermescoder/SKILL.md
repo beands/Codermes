@@ -50,6 +50,8 @@ Skill не привязан к одному Git-хостингу. Он рабо�
 11. `references/10-telegram-reporting.md`
 12. `references/11-cli-adapters.md`
 13. `references/12-local-skills-compatibility.md`
+14. `references/13-task-journal-and-resume.md`
+15. `references/14-rollback.md`
 
 Используй `templates/` для intake, планов, model routing, verification, security-отчетов, Telegram/status-отчетов и agent assignments.
 
@@ -67,7 +69,7 @@ Skill не привязан к одному Git-хостингу. Он рабо�
   -> STEP VERIFICATION
   -> FIX LOOP
   -> SECURITY + AGENTIC CHECKS
-  -> ОТЧЕТ
+  -> ОТЧЕТ ЧЕРЕЗ НАСТРОЕННЫЙ APPROVAL CHANNEL
   -> ОЖИДАНИЕ ЯВНОГО РАЗРЕШЕНИЯ
   -> ВЕТКА С ДАТОЙ
   -> СЕРИЯ КОММИТОВ
@@ -77,7 +79,7 @@ Skill не привязан к одному Git-хостингу. Он рабо�
 
 ## Непереговорные правила
 
-- Не делай push в настроенный Git remote без явного разрешения пользователя или Telegram approval.
+- Не делай push в настроенный Git remote без явного разрешения пользователя через настроенный approval channel (по умолчанию — agent chat; поддерживаются также Telegram, IDE prompt, file-signal).
 - Не работай напрямую в `main`, `master`, `develop`, `production` или `release/*`.
 - Не используй одну дорогую/high-context модель для всей задачи, кроме маленьких или высокорисковых задач.
 - Всегда составляй план перед правками файлов.
@@ -95,14 +97,9 @@ Skill не привязан к одному Git-хостингу. Он рабо�
 
 ## Команды approval
 
-Считай разрешением на push только эти команды:
+Единый источник правил approval — `config/approval.yaml`. Считай разрешением на push только команды из `push_approval.valid_commands` (например `approve push`, `загружай`, `можно пушить`, `push to git`, `отправить в git`, `публикуй ветку`).
 
-- `approve push`
-- `загружай`
-- `можно пушить`
-- `push to git`
-- `отправить в git`
-- `публикуй ветку`
+Защищённые ветки (`push_approval` + `protected_branches`), недопустимые ответы (`push_approval.invalid_examples`) и правила проверки identity — тоже берутся из `config/approval.yaml`.
 
 Любой неясный ответ не является approval.
 

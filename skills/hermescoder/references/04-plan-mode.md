@@ -19,6 +19,16 @@ Create a plan when the request includes:
 
 Do not create a heavy plan for one-line answers or simple code questions.
 
+## `hermes plan` — recommended entry point
+
+Для оценки задачи перед реализацией используй `scripts/hermes-plan.sh` (или `.ps1`):
+
+```bash
+scripts/hermes-plan.sh "add login page with email and google oauth" --slug add-login-page
+```
+
+Скрипт создаёт черновик плана в `.hermes/plans/<YYYYMMDD>-<slug>.md` с готовым supervisor-prompt в режиме `plan_only` (без правок файлов проекта). Это first-class способ «посмотреть план, потом решить» — удобно перед дорогими задачами и для ревью подхода с пользователем.
+
 ## Planning rules
 
 - Do not edit files during planning.

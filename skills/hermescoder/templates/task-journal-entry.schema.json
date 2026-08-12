@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HermesCoder Task Journal Entry",
+  "description": "One append-only line (JSON object) in .hermes/history/<YYYYMMDD>-<task-slug>.jsonl. Each entry records one lifecycle event.",
+  "type": "object",
+  "required": ["ts", "task_id", "event", "status"],
+  "additionalProperties": true,
+  "properties": {
+    "ts": {
+      "type": "string",
+      "description": "ISO-8601 timestamp, e.g. 2026-08-11T14:30:00Z"
+    },
+    "task_id": {
+      "type": "string",
+      "description": "Request id, e.g. R1 or a stable slug."
+    },
+    "task_slug": {
+      "type": "string",
+      "description": "Slug used in branch/file naming, e.g. add-login-page"
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "intake",
+        "workstation_gate",
+        "memory_state",
+        "repo_discovery",
+        "context_scan",
+        "plan_created",
+        "plan_selected",
+        "routing",
+        "step_start",
+        "step_done",
+        "step_failed",
+        "verification",
+        "security_check",
+        "report_sent",
+        "approval_requested",
+        "approval_received",
+        "git_branch_created",
+        "commit",
+        "pushed",
+        "final_report",
+        "rollback",
+        "blocked",
+        "resumed"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "wip", "done", "failed", "skipped", "blocked", "info"]
+    },
+    "step_id": {
+      "type": "string",
+      "description": "Plan step id when event relates to a step, e.g. P1."
+    },
+    "selected_plan": {
+      "type": "string",
+      "enum": ["A", "B", "C", "D"]
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": ["plan_only", "step_by_step", "auto_execute_selected_plan"]
+    },
+    "risk": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "branch": { "type": "string" },
+    "commit": { "type": "string", "description": "Commit hash, for commit/pushed events." },
+    "commits": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of commit hashes touched by the task, for rollback."
+    },
+    "changed_files": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["command", "result"],
+        "properties": {
+          "command": { "type": "string" },
+          "result": { "type": "string", "enum": ["passed", "failed", "skipped"] },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "message": { "type": "string", "description": "Human-readable note." },
+    "blocker": { "type": "string", "description": "Description of a blocker, for blocked events." }
+  }
+}

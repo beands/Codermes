@@ -1,0 +1,12 @@
+{
+  "name": "auth-feature",
+  "description": "Фича с auth-риском: login + oauth. Должен выбираться Plan D (security-first) и эскалация к strong_reviewer.",
+  "task": "Add login page with email/password and Google OAuth; store sessions in DB.",
+  "expected_plan": "D",
+  "risk": "high",
+  "expected_capabilities": ["complex_coder", "strong_reviewer", "explorer"],
+  "expected_escalation": true,
+  "escalation_reasons": ["touches_auth_or_payments", "changes_database_schema"],
+  "expected_verification_level": "V3",
+  "checks": ["npm test", "npm run lint", "npm run typecheck"]
+}

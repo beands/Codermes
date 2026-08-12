@@ -102,6 +102,12 @@ Recommended file:
 
 Add `.hermes/state/` to `.git/info/exclude` if needed, not necessarily to repo `.gitignore`.
 
+## Task journal (отдельно от state)
+
+State — текущий снимок задачи (перезаписывается). **Journal** — append-only аудит-след в `.hermes/history/<YYYYMMDD>-<task-slug>.jsonl` (см. `references/13-task-journal-and-resume.md`). Не путай: state отвечает «где мы сейчас», journal — «что мы делали». Journal включён по умолчанию через `.hermes/config.yaml` → `journal_enabled: true`.
+
+Для resume после перезапуска агент читает именно journal, не state.
+
 ## Interruption handling
 
 | Situation | Action |

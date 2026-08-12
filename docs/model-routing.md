@@ -2,19 +2,28 @@
 
 HermesCoder использует принцип cheapest capable model: сначала выбирается самый дешевый инструмент, который достаточно надежен для подзадачи. Эскалация к сильной модели выполняется только при риске или сложности.
 
-## Роли
+## Capability-based routing
 
-- Hermes Supervisor — жизненный цикл задачи, выбор плана, отчеты и approval gates.
-- Shell/CLI — факты Git, tests, lint, build, архивы и checksum.
-- Kimi Explore — read-only анализ репозитория.
-- Kimi Coder — простые и средние правки.
-- Codex/OpenAI CLI — сложный код, backend, refactor, failing tests и integration.
-- Cheap API model — Markdown, JSON, YAML и status reports.
-- Strong API model — architecture review, security review и high-risk final review.
+Маршрутизация строится от **capability** (роли), а не от захардкоженного имени CLI. Это делает skill agent-neutral: Kimi Code, Codex, Claude Code, Cursor, Gemini, локальные Ollama-модели — все работают через одну логику.
+
+Сопоставление:
+1. task class → capability (`task_class_to_capability`)
+2. capability → конкретный agent (`capabilities.<name>.default` + `fallback`)
+3. пользователь переопределяет `agents.*` под свою среду
+
+## Роли (capabilities) и defaults
+
+- supervisor (default: Hermes Supervisor) — жизненный цикл задачи, выбор плана, отчеты и approval gates.
+- shell (default: Shell/CLI) — факты Git, tests, lint, build, архивы и checksum.
+- explorer (default: Kimi Explore) — read-only анализ репозитория.
+- coder (default: Kimi Coder) — простые и средние правки.
+- complex_coder (default: Codex/OpenAI CLI) — сложный код, backend, refactor, failing tests и integration.
+- cheap_api (default: Cheap API model) — Markdown, JSON, YAML и status reports.
+- strong_reviewer (default: Strong API model) — architecture review, security review и high-risk final review.
 
 ## Когда повышать уровень модели
 
-Эскалируйте задачу к Codex или strong review model, если изменения касаются:
+Эскалируйте задачу к complex_coder или strong_reviewer, если изменения касаются:
 
 - auth;
 - payments;
@@ -23,11 +32,12 @@ HermesCoder использует принцип cheapest capable model: снач
 - database schema;
 - agent tools;
 - memory;
-- Telegram approval flow;
+- approval flow;
 - повторно падающих tests.
 
-Исполняемая routing matrix находится здесь:
+Исполняемые файлы routing:
 
 ```text
-skills/hermescoder/templates/model-routing.matrix.yaml
+skills/hermescoder/templates/capability-mapping.yaml   # canonical: capability → agent
+skills/hermescoder/templates/model-routing.matrix.yaml  # task class → routing entry
 ```

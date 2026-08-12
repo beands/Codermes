@@ -3,8 +3,6 @@ set -u
 
 ERRORS=0
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ARCHIVE_REL="dist/hermescoder-skill-v2.1.0.zip"
-ARCHIVE="$ROOT_DIR/$ARCHIVE_REL"
 PYTHON_CMD=""
 
 fail() {
@@ -47,11 +45,21 @@ PY
 cd "$ROOT_DIR" || exit 1
 find_python
 
-for file in README.md CHANGELOG.md LICENSE SECURITY.md CONTRIBUTING.md manifest.json install.sh install.ps1 verify.sh .gitignore .github/workflows/validate.yml project-bootstrap/AGENTS.md skills/hermescoder/SKILL.md; do
+# Derive archive path/version dynamically from manifest.json (no hardcoding).
+VERSION="$($PYTHON_CMD - <<'PY'
+import json
+print(json.load(open("manifest.json", encoding="utf-8"))["version"])
+PY
+)"
+ARCHIVE_REL="dist/hermescoder-skill-v${VERSION}.zip"
+ARCHIVE="$ROOT_DIR/$ARCHIVE_REL"
+ARCHIVE_ROOT="hermescoder-skill-v${VERSION}"
+
+for file in README.md CHANGELOG.md LICENSE SECURITY.md CONTRIBUTING.md manifest.json install.sh install.ps1 verify.sh .gitignore .github/workflows/validate.yml project-bootstrap/AGENTS.md skills/hermescoder/SKILL.md scripts/validate-templates.py; do
   require_file "$file"
 done
 
-for dir in docs dist skills/hermescoder/references skills/hermescoder/templates skills/hermescoder/scripts; do
+for dir in docs dist skills/hermescoder/references skills/hermescoder/templates skills/hermescoder/scripts skills/hermescoder/config tests tests/fixtures; do
   require_dir "$dir"
 done
 
@@ -59,21 +67,34 @@ for doc in architecture.md installation.md usage.md model-routing.md agent-loadi
   require_file "docs/$doc"
 done
 
-for ref in 00-workstation-gate.md 01-global-rules.md 02-memory-and-state.md 03-task-lifecycle.md 04-plan-mode.md 05-model-routing.md 06-execution.md 07-verification.md 08-security-and-agentic-audit.md 09-git-delivery-flow.md 10-telegram-reporting.md 11-cli-adapters.md 12-local-skills-compatibility.md; do
+for ref in 00-workstation-gate.md 01-global-rules.md 02-memory-and-state.md 03-task-lifecycle.md 04-plan-mode.md 05-model-routing.md 06-execution.md 07-verification.md 08-security-and-agentic-audit.md 09-git-delivery-flow.md 10-telegram-reporting.md 11-cli-adapters.md 12-local-skills-compatibility.md 13-task-journal-and-resume.md 14-rollback.md; do
   require_file "skills/hermescoder/references/$ref"
 done
 
-for template in task-intake.template.md plan.template.md state.template.md verification-report.template.md security-report.template.md telegram-status.template.md hermes-supervisor-prompt.template.md model-routing.matrix.yaml agent-assignment.schema.json; do
+for template in task-intake.template.md plan.template.md state.template.md verification-report.template.md security-report.template.md telegram-status.template.md hermes-supervisor-prompt.template.md model-routing.matrix.yaml capability-mapping.yaml agent-assignment.schema.json task-journal-entry.schema.json; do
   require_file "skills/hermescoder/templates/$template"
 done
 
-for script in detect-project.sh quick-security-check.sh pre-push-guard.sh; do
+for cfg in approval.yaml; do
+  require_file "skills/hermescoder/config/$cfg"
+done
+
+for script in detect-project.sh quick-security-check.sh pre-push-guard.sh hermes-init.sh hermes-plan.sh task-journal.sh rollback-task.sh; do
   require_file "skills/hermescoder/scripts/$script"
   grep -q "set -euo pipefail" "skills/hermescoder/scripts/$script" || fail "script missing strict mode: $script"
 done
 
+for tpl in init/AGENTS.md.tpl init/gitignore.append.tpl init/project-config.yaml.tpl; do
+  require_file "skills/hermescoder/scripts/$tpl"
+done
+
+for ps1 in hermes-init.ps1 hermes-plan.ps1 task-journal.ps1 rollback-task.ps1; do
+  require_file "skills/hermescoder/scripts/$ps1"
+done
+
 $PYTHON_CMD -m json.tool manifest.json >/dev/null 2>&1 || fail "manifest.json is invalid JSON"
 $PYTHON_CMD -m json.tool skills/hermescoder/templates/agent-assignment.schema.json >/dev/null 2>&1 || fail "agent-assignment.schema.json is invalid JSON"
+$PYTHON_CMD -m json.tool skills/hermescoder/templates/task-journal-entry.schema.json >/dev/null 2>&1 || fail "task-journal-entry.schema.json is invalid JSON"
 
 $PYTHON_CMD - <<'PY' >/dev/null 2>&1
 from pathlib import Path
@@ -97,9 +118,39 @@ assert "routing:" in text
 assert "approval_gate:" in text
 PY
   [ "$?" -eq 0 ] || fail "model-routing.matrix.yaml failed basic validation"
+
+  $PYTHON_CMD - <<'PY' >/dev/null 2>&1
+from pathlib import Path
+text = Path("skills/hermescoder/templates/capability-mapping.yaml").read_text(encoding="utf-8")
+assert "capabilities:" in text
+assert "task_class_to_capability:" in text
+assert "agents:" in text
+PY
+  [ "$?" -eq 0 ] || fail "capability-mapping.yaml failed basic validation"
+
+  $PYTHON_CMD - <<'PY' >/dev/null 2>&1
+from pathlib import Path
+text = Path("skills/hermescoder/config/approval.yaml").read_text(encoding="utf-8")
+assert "push_approval:" in text
+assert "valid_commands:" in text
+assert "protected_branches:" in text
+assert "approval_channel:" in text
+PY
+  [ "$?" -eq 0 ] || fail "config/approval.yaml failed basic validation"
 fi
 
-SCAN_PATHS=(README.md CHANGELOG.md SECURITY.md CONTRIBUTING.md manifest.json install.sh install.ps1 verify.sh docs project-bootstrap skills/hermescoder .github)
+# Run full template/schema/cross-ref validation if available.
+if [ -f "scripts/validate-templates.py" ]; then
+  if $PYTHON_CMD scripts/validate-templates.py >/tmp/hermescoder-tplval.log 2>&1; then
+    echo "Template validation: OK"
+  else
+    cat /tmp/hermescoder-tplval.log
+    fail "scripts/validate-templates.py reported errors"
+  fi
+  rm -f /tmp/hermescoder-tplval.log
+fi
+
+SCAN_PATHS=(README.md CHANGELOG.md SECURITY.md CONTRIBUTING.md manifest.json install.sh install.ps1 verify.sh docs project-bootstrap skills/hermescoder .github scripts tests)
 OLD_GLOBAL="hermes-gitea-global""-skill"
 OLD_SKILL="hermes-gitea""-project-flow"
 if grep -RniE --exclude=verify.sh "$OLD_GLOBAL|$OLD_SKILL" "${SCAN_PATHS[@]}" >/tmp/hermescoder-old-names.txt 2>/dev/null; then
@@ -127,11 +178,12 @@ PY
     [ "$?" -eq 0 ] || fail "archive test failed"
   fi
 
-  $PYTHON_CMD - <<PY >/dev/null 2>&1
-import zipfile
-with zipfile.ZipFile("$ARCHIVE") as z:
+  $PYTHON_CMD - "$ARCHIVE" "$ARCHIVE_ROOT" <<'PY' >/dev/null 2>&1
+import zipfile, sys
+archive, root = sys.argv[1], sys.argv[2]
+with zipfile.ZipFile(archive) as z:
     names = set(z.namelist())
-    assert "hermescoder-skill-v2.1.0/skills/hermescoder/SKILL.md" in names
+    assert f"{root}/skills/hermescoder/SKILL.md" in names, f"missing {root}/skills/hermescoder/SKILL.md"
 PY
   [ "$?" -eq 0 ] || fail "archive missing POSIX skill path"
 

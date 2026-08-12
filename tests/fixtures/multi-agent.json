@@ -1,0 +1,11 @@
+{
+  "name": "multi-agent",
+  "description": "Независимые части (backend + frontend + docs). Должен выбираться Plan B (parallel multi-agent) с worktrees.",
+  "task": "Build 'reports' module: new REST endpoints (backend), reports UI screen (frontend) and user docs (docs). Independent parts.",
+  "expected_plan": "B",
+  "risk": "medium",
+  "expected_capabilities": ["complex_coder", "coder", "cheap_api", "explorer"],
+  "expected_escalation": false,
+  "expected_verification_level": "V2",
+  "checks": ["npm test", "npm run build"]
+}

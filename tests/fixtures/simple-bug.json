@@ -1,0 +1,11 @@
+{
+  "name": "simple-bug",
+  "description": "Изолированный баг, минимальный патч. Используется Plan C (minimal patch).",
+  "task": "Fix: кнопка 'Submit' не кликается на мобильных Safari из-за перекрытия z-index.",
+  "expected_plan": "C",
+  "risk": "low",
+  "expected_capabilities": ["coder", "explorer"],
+  "expected_escalation": false,
+  "expected_verification_level": "V1",
+  "checks": ["npm test", "npm run lint"]
+}
